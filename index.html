@@ -4,2322 +4,458 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Arvish Technologies</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="./css/style.css" />
+    <style>
+      body {
+        background: #ffff99;
+        color: #0000cc;
+        font-family: "Comic Sans MS", "Comic Sans", cursive;
+        margin: 0;
+        padding: 8px;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #ff0000;
+        text-decoration: underline;
+      }
+      h1 {
+        font-size: 44px;
+        text-align: center;
+      }
+      h2 {
+        background: #00ff00;
+        border: 4px dashed #ff00ff;
+        padding: 6px;
+        text-align: center;
+      }
+      a {
+        color: #ff6600;
+        font-weight: bold;
+      }
+      .box {
+        border: 5px ridge #ff00ff;
+        background: #ccffff;
+        padding: 10px;
+        margin: 10px 0;
+      }
+      .box2 {
+        border: 5px groove #00aa00;
+        background: #ffccff;
+        padding: 10px;
+        margin: 10px 0;
+      }
+      .top {
+        background: #000;
+        color: #00ff00;
+        padding: 6px;
+        text-align: center;
+        font-family: "Courier New", monospace;
+      }
+      .btn {
+        background: #ff0000;
+        color: #ffff00;
+        border: 4px outset #888;
+        font-family: inherit;
+        font-size: 16px;
+        padding: 8px 14px;
+        margin: 4px;
+        cursor: pointer;
+      }
+      img.icon {
+        width: 40px;
+        vertical-align: middle;
+        border: 2px solid red;
+      }
+      img.logo {
+        width: 90px;
+        border: 4px solid blue;
+      }
+      img.photo {
+        width: 220px;
+        max-width: 100%;
+        border: 6px double #ff0000;
+        display: block;
+        margin: 0 auto 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td {
+        border: 3px solid #0000cc;
+        padding: 8px;
+        vertical-align: top;
+        background: #ffe0b3;
+      }
+      .nav a {
+        margin: 0 8px;
+      }
+      .tag {
+        display: inline-block;
+        background: #ff9900;
+        color: #fff;
+        border: 2px solid #000;
+        padding: 2px 6px;
+        margin: 2px;
+        font-size: 12px;
+      }
+      footer {
+        background: #000;
+        color: #fff;
+        padding: 10px;
+        text-align: center;
+        margin-top: 12px;
+      }
+      footer a {
+        color: #00ffff;
+      }
+    </style>
   </head>
-  <body class="font-sans">
-    <div
-      id="menu-overlay"
-      class="fixed inset-0 bg-black/40 z-40"
-      onclick="closeMenu()"
-    ></div>
-
-    <div
-      id="mobile-menu"
-      class="fixed top-0 left-0 h-full w-[85vw] max-w-[360px] bg-white z-[999] flex flex-col"
-      style="box-shadow: 4px 0 24px rgba(0, 0, 0, 0.13)"
-    >
-      <div
-        class="flex items-center justify-between px-5 py-4 border-b border-black/10"
-      >
-        <div class="flex items-center gap-2.5">
-          <div
-            class="rounded-full overflow-hidden flex-shrink-0"
-            style="width: 34px; height: 34px"
-          >
-            <img
-              src="./images/logo.png"
-              alt="Logo"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <span class="text-[13.5px] font-semibold text-black tracking-wide"
-            >Arvish Technologies</span
-          >
-        </div>
-        <img
-          onclick="closeMenu()"
-          src="./images/close.png"
-          class="w-3.5"
-          alt=""
-        />
-      </div>
-      <div class="flex-1 px-5 pt-6 pb-4 flex flex-col">
-        <a
-          href="#"
-          onclick="closeMenu()"
-          class="mob-link text-[14.5px] font-medium text-black py-3 border-b border-black/[0.07] flex items-center justify-between nav-active"
-        >
-          Home
-          <img src="./images/next.png" class="w-3" alt="" />
-        </a>
-        <a
-          href="#services"
-          onclick="closeMenu()"
-          class="mob-link text-[14.5px] font-medium text-black/75 py-3 border-b border-black/[0.07] flex items-center justify-between"
-        >
-          Services
-          <img src="./images/next.png" class="w-3" alt="" />
-        </a>
-        <a
-          href="#"
-          class="mob-link text-[14.5px] font-medium text-black/75 py-3 border-b border-black/[0.07] flex items-center justify-between"
-        >
-          Assignment Help
-          <img src="./images/next.png" class="w-3" alt="" />
-        </a>
-        <a
-          href="#"
-          class="mob-link text-[14.5px] font-medium text-black/75 py-3 border-b border-black/[0.07] flex items-center justify-between"
-        >
-          IT Solutions
-          <img src="./images/next.png" class="w-3" alt="" />
-        </a>
-        <a
-          href="#about"
-          onclick="closeMenu()"
-          class="mob-link text-[14.5px] font-medium text-black/75 py-3 flex items-center justify-between"
-        >
-          About Us
-          <img src="./images/next.png" class="w-3" alt="" />
-        </a>
-      </div>
-      <div class="px-5 pb-8 flex flex-col gap-2.5">
-        <button
-          class="w-full border border-black bg-transparent text-black rounded px-4 py-2.5 text-[13px] font-medium tracking-wide transition hover:bg-black hover:text-white cursor-pointer"
-        >
-          Our Work
-        </button>
-        <button
-          class="w-full bg-black text-white rounded px-4 py-2.5 text-[13px] font-medium tracking-wide transition hover:bg-transparent hover:text-black border border-transparent hover:border-black cursor-pointer"
-        >
-          Contact Us
-        </button>
-        <p class="text-[11px] text-black/40 text-center mt-1">
-          18arvish@gmail.com · +91 97139 05806
-        </p>
-      </div>
+  <body>
+    <div class="top">
+      &#9733; 18arvish@gmail.com &#9733; +91 97139 05806 &#9733; Mon-Sat 9 AM -
+      7 PM IST (Sunday we are also human) &#9733;
     </div>
 
-    <div
-      class="topbar-animate bg-black border-b border-white/[0.08] px-5 md:px-12 py-3 flex items-center justify-between"
-    >
-      <div class="flex gap-4 md:gap-6 items-center">
-        <div
-          class="flex items-center gap-1.5 text-xs font-light text-[#eee] tracking-wide"
-        >
-          <span class="text-[12px] md:text-[13px] font-medium">
-            18arvish@gmail.com</span
-          >
-        </div>
-        <div
-          class="hidden sm:flex items-center gap-1.5 text-xs font-light text-[#eee] tracking-wide"
-        >
-          <span class="text-[13px] font-medium">+91 97139 05806</span>
-        </div>
+    <div class="box" style="text-align: center">
+      <img
+        class="logo"
+        src="./images/logo.png"
+        alt="Arvish Technologies Logo"
+      />
+      <div class="nav">
+        <a href="#">Home</a> | <a href="#services">Services</a> |
+        <a href="#why-us">Why Us</a> | <a href="#process">How It Works</a> |
+        <a href="#about">About Us</a>
       </div>
-      <div
-        class="hidden sm:block text-xs font-light text-white/90 font-medium tracking-wide"
-      >
-        Mon – Sat &nbsp;|&nbsp; 9:00 AM – 7:00 PM IST
-      </div>
-      <div class="sm:hidden text-[11px] text-white/70">Mon–Sat 9AM–7PM</div>
+      <button class="btn">Our Work (Top Secret)</button>
+      <button class="btn">Help Me!</button>
     </div>
 
-    <!-- ===================== NAVBAR ===================== -->
-    <nav
-      id="header"
-      class="navbar-animate flex items-center justify-between px-5 md:px-12 py-[14px] md:py-[18px] border-b border-white/[0.07] w-full bg-white z-[99]"
-    >
-      <div class="flex items-center gap-3.5">
-        <div
-          class="rounded-full overflow-hidden"
-          style="width: 46px; height: 46px"
-        >
+    <!-- HERO -->
+    <h1>Deadline Tomorrow? Don't Panic, We Got You!!!</h1>
+    <div class="box2">
+      <p>
+        <b>Trusted by 500+ students (they are still alive because of us)</b>
+      </p>
+      <p>
+        Panicking at 2 AM? Essays, dissertations, coding labs, research papers:
+        Arvish Technologies experts handle it all. You drink chai, we do the
+        work.
+      </p>
+      <button class="btn">Free Consultation (It's actually free)</button>
+      <button class="btn">View Services</button>
+      <table>
+        <tr>
+          <td><b>500+</b><br />Students Helped</td>
+          <td><b>98%</b><br />Satisfaction (the 2% wanted more chai)</td>
+          <td><b>24h</b><br />Turnaround</td>
+          <td><b>50+</b><br />Subjects</td>
+        </tr>
+      </table>
+    </div>
+
+    <table>
+      <tr>
+        <td>
+          <img class="icon" src="./images/help.png" alt="" />
+          <b>Essay &amp; Report Writing</b><br />So good your professor will ask
+          "who wrote this?"
+        </td>
+        <td>
+          <img class="icon" src="./images/computing.png" alt="" />
+          <b>Dissertation &amp; Thesis</b><br />Proposal to final chapter. You
+          just say thank you.
+        </td>
+        <td>
+          <img class="icon" src="./images/technical-support.png" alt="" />
+          <b>Coding &amp; Lab Assignments</b><br />Bug-free code. With comments,
+          because we are polite.
+        </td>
+      </tr>
+    </table>
+
+    <!-- WHY US -->
+    <h2 id="why-us">Why Arvish? The Difference You'll Feel</h2>
+    <div class="box">
+      <p>
+        Clients come once, then keep coming back. Maybe it's the chai. Maybe
+        it's the work.
+      </p>
+      <h3>
+        <img class="icon" src="./images/verified.png" alt="" /> 01. 100%
+        Confidential (We won't even tell your mom)
+      </h3>
+      <p>
+        Your data, your project, your identity: all protected under strict NDAs.
+        More secure than our own locker. <b>0 data breaches in 5 years.</b>
+      </p>
+    </div>
+    <table>
+      <tr>
+        <td>
+          <img class="icon" src="./images/clock.png" alt="" />
+          <b>On-Time Delivery</b><br />99.2% on time. We are not a train, we
+          actually arrive.
+        </td>
+        <td>
+          <img class="icon" src="./images/user.png" alt="" /> <b>Expert Team</b
+          ><br />Advanced degrees and real industry experience.
+        </td>
+        <td>
+          <img class="icon" src="./images/trend.png" alt="" />
+          <b>Scalable Solutions</b><br />One assignment or a whole IT rollout,
+          we say "yes".
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img class="icon" src="./images/checked.png" alt="" />
+          <b>Quality Guaranteed</b><br />Not satisfied? Free revisions until you
+          are happy.
+        </td>
+        <td>
+          <img class="icon" src="./images/dollar.png" alt="" />
+          <b>Transparent Pricing</b><br />No hidden fees. Hidden charges are
+          only for horror movies.
+        </td>
+        <td>
+          <img class="icon" src="./images/customer-support (1).png" alt="" />
+          <b>Dedicated Support</b><br />WhatsApp, call, email. We never leave
+          you on seen.
+        </td>
+      </tr>
+    </table>
+
+    <!-- SERVICES -->
+    <h2 id="services">Our Core Services</h2>
+    <p>
+      Every subject, every level. Just tell us the deadline, the tension is
+      ours.
+    </p>
+    <table>
+      <tr>
+        <td>
+          <img class="icon" src="./images/help.png" alt="" />
+          <h3>01. Assignment Help</h3>
+          <p>
+            Well-researched, plagiarism-free. Real brain power, not copy-paste.
+          </p>
+          <span class="tag">Essays</span><span class="tag">Research</span
+          ><span class="tag">Reports</span><span class="tag">Case Study</span>
+        </td>
+        <td>
+          <img class="icon" src="./images/computing.png" alt="" />
+          <h3>02. Dissertation &amp; Thesis</h3>
+          <p>From topic selection to the final chapter. No more guide drama.</p>
+          <span class="tag">Proposal</span
+          ><span class="tag">Literature Review</span
+          ><span class="tag">Methodology</span><span class="tag">Editing</span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img class="icon" src="./images/coding.png" alt="" />
+          <h3>03. Coding Assignments</h3>
+          <p>The code works. First time. Not just "works on my machine".</p>
+          <span class="tag">Python</span><span class="tag">Java</span
+          ><span class="tag">C++</span><span class="tag">Web Dev</span>
+        </td>
+        <td>
+          <img class="icon" src="./images/analysis.png" alt="" />
+          <h3>04. Research &amp; Data Analysis</h3>
+          <p>
+            We make numbers talk. SPSS, Excel, R and Python are our friends.
+          </p>
+          <span class="tag">SPSS</span><span class="tag">Excel</span
+          ><span class="tag">R</span><span class="tag">Statistics</span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img class="icon" src="./images/technical-support.png" alt="" />
+          <h3>05. Proofreading &amp; Editing</h3>
+          <p>Finding typos is our hobby. A misplaced comma ruins our sleep.</p>
+          <span class="tag">Grammar</span><span class="tag">Referencing</span
+          ><span class="tag">Structure</span
+          ><span class="tag">APA / Harvard</span>
+        </td>
+        <td>
+          <img class="icon" src="./images/customer-support.png" alt="" />
+          <h3>06. 24/7 Student Support</h3>
+          <p>
+            Reply at 3 AM. We are professionals, not owls (owls also stay awake
+            though).
+          </p>
+          <span class="tag">Live Chat</span><span class="tag">WhatsApp</span
+          ><span class="tag">Email</span><span class="tag">Revisions</span>
+        </td>
+      </tr>
+    </table>
+    <div class="box2">
+      <b>Confused? No problem.</b> Talk to our experts. Free consultation, no
+      pressure.
+      <button class="btn">Get Free Consultation</button>
+    </div>
+
+    <!-- PROCESS -->
+    <h2 id="process">Simple Steps, Extraordinary Results</h2>
+    <p>
+      From your first message to final delivery. So simple even your neighbour's
+      topper kid can understand.
+    </p>
+    <table>
+      <tr>
+        <td>
+          <img class="icon" src="./images/message.png" alt="" />
+          <b>1. Share Your Requirements</b><br />Topic, scope, deadline, tech
+          stack. More detail, better work.
+        </td>
+        <td>
+          <img class="icon" src="./images/search-interface-symbol.png" alt="" />
+          <b>2. Free Consultation &amp; Quote</b><br />Our expert reads your
+          brief and sends a clear quote. No hidden charges.
+        </td>
+        <td style="background: #000; color: #ffff00">
+          <img class="icon" src="./images/code.png" alt="" />
+          <b>3. Expert Execution Begins</b><br />Our specialist gets to work.
+          You get updates as we go. <i>(Core Step)</i>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img class="icon" src="./images/view.png" alt="" />
+          <b>4. Review &amp; Revisions</b><br />Not happy? Unlimited revisions.
+          We don't mind your nakhre.
+        </td>
+        <td>
+          <img class="icon" src="./images/check.png" alt="" />
+          <b>5. Final Delivery</b><br />Ready file in your inbox, on time. Now
+          go sleep.
+        </td>
+        <td>
+          <b>500+ clients onboarded</b><br />Reply time under 30 minutes (except
+          chai break)<br /><button class="btn">Start Project</button
+          ><button class="btn">Learn More</button>
+        </td>
+      </tr>
+    </table>
+
+    <!-- ABOUT -->
+    <h2 id="about">About Us: Crafting Digital Experiences That Matter</h2>
+    <table>
+      <tr>
+        <td style="width: 50%">
           <img
-            src="./images/logo.png"
-            alt="Arvish Technologies Logo"
-            class="w-full h-full object-cover"
+            class="photo"
+            src="./images/archi.jpeg"
+            alt="Archi Sahni, CEO, Arvish Technologies"
           />
-        </div>
-      </div>
-
-      <ul class="hidden md:flex items-center gap-9 list-none">
-        <li>
-          <a
-            href="#"
-            class="text-[15px] font-medium text-black tracking-wide relative nav-active"
-            >Home</a
-          >
-        </li>
-        <li>
-          <a
-            href="#services"
-            class="text-[15px] font-medium text-black tracking-wide relative"
-            >Services</a
-          >
-        </li>
-        <li>
-          <a
-            href="#subjects"
-            class="text-[15px] font-medium text-black tracking-wide relative"
-            >Subjects</a
-          >
-        </li>
-        <li>
-          <a
-            href="#how-it-works"
-            class="text-[15px] font-medium text-black tracking-wide relative"
-            >How It Works</a
-          >
-        </li>
-        <li>
-          <a
-            href="#about"
-            class="text-[15px] font-medium text-black tracking-wide relative"
-            >About Us</a
-          >
-        </li>
-      </ul>
-
-      <div class="hidden md:flex items-center gap-3.5">
-        <button
-          class="border border-black bg-transparent text-black rounded px-[22px] py-[9px] text-[13px] font-medium font-sans tracking-wide transition-all duration-200 hover:bg-black hover:text-white cursor-pointer"
-        >
-          Our Work
-        </button>
-        <button
-          class="bg-black text-[#fff] rounded px-[22px] py-[9px] text-[13px] font-medium font-sans tracking-wide transition-all duration-200 hover:bg-transparent hover:text-black border border-transparent hover:border-black cursor-pointer"
-        >
-          Get Help Now
-        </button>
-      </div>
-
-      <button
-        id="ham-btn"
-        onclick="toggleMenu()"
-        class="md:hidden flex flex-col justify-center gap-[5.5px] w-9 h-9 items-center cursor-pointer bg-transparent border-none p-0"
-        aria-label="Open menu"
-      >
-        <img class="w-6" src="./images/menu.png" alt="" />
-      </button>
-    </nav>
-
-    <!-- ===================== HERO ===================== -->
-    <div
-      class="mx-1.5 md:mx-2 relative overflow-hidden rounded-xl font-[Inter] flex flex-col"
-    >
-      <div
-        class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_60%_50%,rgba(196,160,98,0.06)_0%,transparent_70%)]"
-      ></div>
-
-      <div class="flex flex-col md:flex-row flex-1">
-        <!-- LEFT: Main hero content -->
-        <div
-          class="flex-1 px-5 md:px-9 py-8 md:py-11 md:border-r border-black/[0.07] relative"
-        >
-          <div
-            class="badge-animate inline-flex items-center gap-2 border border-black/40 rounded-full px-3 py-1 mb-5 md:mb-6"
-          >
-            <div class="w-1.5 h-1.5 rounded-full bg-black/90"></div>
-            <span
-              class="text-[10px] tracking-[2px] uppercase text-black/70 font-medium"
-              >Trusted by 500+ Students</span
-            >
-          </div>
-
-          <h1
-            class="heading-animate font-[Playfair_Display] text-[28px] sm:text-[38px] md:text-[52px] leading-[1.15] text-black font-semibold mb-2"
-          >
-            Expert Help for <br />
-            <em class="italic text-[#c4a062]">Every Assignment</em>
-            <span class="block text-black">On Time, Every Time.</span>
-          </h1>
-
-          <p
-            class="desc-animate text-[13.5px] md:text-[16px] text-black max-w-[580px] mt-4 md:mt-5 mb-6 md:mb-8 leading-relaxed"
-          >
-            Struggling with deadlines? From essays and dissertations to coding
-            labs and research papers — Arvish Technologies delivers high-quality
-            academic assistance crafted by subject experts.
+          <h3>Archi Sahni</h3>
+          <p>
+            <b>Founder &amp; CEO</b><br />Arvish Technologies, Indore, India
           </p>
-
-          <div
-            class="herobtn-animate flex flex-col sm:flex-row items-stretch sm:items-center gap-3 md:gap-5"
-          >
-            <button
-              class="hero-cta-primary bg-[#000] text-white px-6 py-3 rounded-md text-[13px] font-medium hover:opacity-90 transition text-center w-full sm:w-auto"
+          <p>
+            <i
+              >"We started Arvish Technologies because every student and
+              business deserves world-class expertise. And sometimes, someone
+              who just says 'it will be done'."</i
             >
-              Get Free Consultation
-            </button>
-            <button
-              class="hero-cta-secondary flex items-center justify-center gap-2 border border-black px-5 py-3 rounded-md text-black text-[13px] hover:bg-black hover:text-[#fff] transition w-full sm:w-auto"
-            >
-              View Services
-              <img class="w-3" src="./images/next.png" alt="" />
-            </button>
-          </div>
-
-          <!-- Stats -->
-          <div class="mt-7 md:mt-9 pt-6 md:pt-7 border-t border-black/[0.07]">
-            <!-- Mobile stats -->
-            <div class="grid grid-cols-2 gap-0 md:hidden">
-              <div
-                class="stat-animate-1 text-center py-3 border-r border-b border-black/[0.07]"
-              >
-                <div class="stat-num-hover text-[#000] text-[22px] font-bold">
-                  500+
-                </div>
-                <div
-                  class="text-[10px] text-black/60 tracking-[1px] uppercase mt-1"
-                >
-                  Students Helped
-                </div>
-              </div>
-              <div
-                class="stat-animate-2 text-center py-3 border-b border-black/[0.07]"
-              >
-                <div
-                  class="stat-num-hover text-[#000] text-[22px] font-[Playfair_Display]"
-                >
-                  98%
-                </div>
-                <div
-                  class="text-[10px] text-black/60 tracking-[1px] uppercase mt-1"
-                >
-                  Satisfaction
-                </div>
-              </div>
-              <div
-                class="stat-animate-3 text-center py-3 border-r border-black/[0.07]"
-              >
-                <div
-                  class="stat-num-hover text-[#000] text-[22px] font-[Playfair_Display]"
-                >
-                  24h
-                </div>
-                <div
-                  class="text-[10px] text-black/60 tracking-[1px] uppercase mt-1"
-                >
-                  Turnaround
-                </div>
-              </div>
-              <div class="stat-animate-4 text-center py-3">
-                <div
-                  class="stat-num-hover text-[#000] text-[22px] font-[Playfair_Display]"
-                >
-                  50+
-                </div>
-                <div
-                  class="text-[10px] text-black/60 tracking-[1px] uppercase mt-1"
-                >
-                  Subjects
-                </div>
-              </div>
-            </div>
-            <!-- Desktop stats -->
-            <div class="hidden md:flex">
-              <div
-                class="stat-animate-1 flex-1 text-center border-r border-black/[0.07]"
-              >
-                <div
-                  class="stat-num-hover text-[#000] text-xl font-[Playfair_Display]"
-                >
-                  500+
-                </div>
-                <div
-                  class="text-[10px] text-black/60 tracking-[1.5px] uppercase mt-1"
-                >
-                  Students Helped
-                </div>
-              </div>
-              <div
-                class="stat-animate-2 flex-1 text-center border-r border-black/[0.07]"
-              >
-                <div
-                  class="stat-num-hover text-[#000] text-xl font-[Playfair_Display]"
-                >
-                  98%
-                </div>
-                <div
-                  class="text-[10px] text-black/60 tracking-[1.5px] uppercase mt-1"
-                >
-                  Satisfaction
-                </div>
-              </div>
-              <div
-                class="stat-animate-3 flex-1 text-center border-r border-black/[0.07]"
-              >
-                <div
-                  class="stat-num-hover text-[#000] text-xl font-[Playfair_Display]"
-                >
-                  24h
-                </div>
-                <div
-                  class="text-[10px] text-black/60 tracking-[1.5px] uppercase mt-1"
-                >
-                  Turnaround
-                </div>
-              </div>
-              <div class="stat-animate-4 flex-1 text-center">
-                <div
-                  class="stat-num-hover text-[#000] text-xl font-[Playfair_Display]"
-                >
-                  50+
-                </div>
-                <div
-                  class="text-[10px] text-black/60 tracking-[1.5px] uppercase mt-1"
-                >
-                  Subjects
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT: Service cards -->
-        <div class="px-5 pb-10 lg:pb-0 md:px-0 flex">
-          <div
-            class="md:w-[240px] flex flex-col border-t md:border-t-0 border-black/[0.07]"
-          >
-            <div
-              class="grid grid-cols-2 pt-6 lg:pt-0 md:grid-cols-1 md:flex md:flex-col md:h-full"
-            >
-              <!-- Card 1: Essay & Report Writing -->
-              <div
-                class="card-animate-1 group relative px-4 md:px-6 py-4 md:py-5 border-b border-r md:border-r-0 border-black/[0.07] cursor-pointer hover:bg-[#c4a062]/5 transition md:flex-1"
-              >
-                <div
-                  class="absolute left-0 top-0 bottom-0 w-[2px] bg-[#000] scale-y-0 group-hover:scale-y-100 origin-bottom transition"
-                ></div>
-                <div
-                  class="card-icon-wrap w-8 h-8 rounded-lg bg-[#808080]/10 flex items-center justify-center mb-2 md:mb-3"
-                >
-                  <img class="w-5" src="./images/help.png" alt="" />
-                </div>
-                <div
-                  class="text-black text-[12px] md:text-sm font-medium leading-snug"
-                >
-                  Essay & Report Writing
-                </div>
-                <div
-                  class="text-black/60 text-[10px] md:text-xs mt-0.5 leading-snug"
-                >
-                  <p class="lg:hidden">Custom essays, reports & summaries</p>
-                  <p class="hidden lg:block">
-                    Well-researched, plagiarism-free essays and reports
-                    delivered before your deadline.
-                  </p>
-                </div>
-                <span
-                  class="absolute right-4 top-1/2 -translate-y-1/2 text-[#000] opacity-0 group-hover:opacity-100 group-hover:right-3 transition-all duration-300 hidden md:block"
-                >
-                  <img class="w-4 opacity-70" src="./images/next.png" alt="" />
-                </span>
-              </div>
-
-              <!-- Card 2: Dissertation & Thesis -->
-              <div
-                class="card-animate-2 group relative px-4 md:px-6 py-4 md:py-5 border-b border-black/[0.07] cursor-pointer hover:bg-[#c4a062]/5 transition md:flex-1"
-              >
-                <div
-                  class="absolute left-0 top-0 bottom-0 w-[2px] bg-[#000] scale-y-0 group-hover:scale-y-100 origin-bottom transition"
-                ></div>
-                <div
-                  class="card-icon-wrap w-8 h-8 rounded-lg bg-[#808080]/10 flex items-center justify-center mb-2 md:mb-3"
-                >
-                  <img class="w-5" src="./images/computing.png" alt="" />
-                </div>
-                <div
-                  class="text-black text-[12px] md:text-sm font-medium leading-snug"
-                >
-                  Dissertation & Thesis
-                </div>
-                <div
-                  class="text-black/60 text-[10px] md:text-xs mt-0.5 leading-snug"
-                >
-                  <p class="lg:hidden">
-                    Chapter-wise thesis & research support
-                  </p>
-                  <p class="hidden lg:block">
-                    End-to-end dissertation help — from proposal to final
-                    chapter, fully referenced.
-                  </p>
-                </div>
-                <span
-                  class="absolute right-4 top-1/2 -translate-y-1/2 text-[#000] opacity-0 group-hover:opacity-100 group-hover:right-3 transition-all duration-300 hidden md:block"
-                >
-                  <img class="w-4 opacity-70" src="./images/next.png" alt="" />
-                </span>
-              </div>
-
-              <!-- Card 3: Coding & Lab Assignments -->
-              <div
-                class="card-animate-3 group relative px-4 md:px-6 py-4 md:py-5 border-r md:border-r-0 border-black/[0.07] cursor-pointer hover:bg-[#c4a062]/5 transition md:flex-1"
-              >
-                <div
-                  class="absolute left-0 top-0 bottom-0 w-[2px] bg-[#000] scale-y-0 group-hover:scale-y-100 origin-bottom transition"
-                ></div>
-                <div
-                  class="card-icon-wrap w-8 h-8 rounded-lg bg-[#808080]/10 flex items-center justify-center mb-2 md:mb-3"
-                >
-                  <img
-                    class="w-5"
-                    src="./images/technical-support.png"
-                    alt=""
-                  />
-                </div>
-                <div
-                  class="text-black text-[12px] md:text-sm font-medium leading-snug"
-                >
-                  Coding & Lab Assignments
-                </div>
-                <div
-                  class="text-black/60 text-[10px] md:text-xs mt-0.5 leading-snug"
-                >
-                  <p class="lg:hidden">Python, Java, C++ & more</p>
-                  <p class="hidden lg:block">
-                    Programming assignments across all languages — clean,
-                    commented, and on time.
-                  </p>
-                </div>
-                <span
-                  class="absolute right-4 top-1/2 -translate-y-1/2 text-[#000] opacity-0 group-hover:opacity-100 group-hover:right-3 transition-all duration-300 hidden md:block"
-                >
-                  <img class="w-4 opacity-70" src="./images/next.png" alt="" />
-                </span>
-              </div>
-
-              <!-- Mobile: More soon -->
-              <div
-                class="md:hidden flex items-center justify-center px-4 py-4 border-black/[0.07]"
-              >
-                <span class="text-[10px] text-black/30 tracking-wide uppercase"
-                  >More Soon</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Why Us Section -->
-    <section id="why-us" class="bg-black relative overflow-hidden why-glow">
-      <div class="w-full h-px bg-white/[0.07]"></div>
-
-      <div class="px-5 md:px-12 py-16 md:py-24 relative z-10">
-        <div class="why-reveal mb-12 md:mb-16">
-          <div
-            class="inline-flex items-center gap-2 border border-white/20 rounded-full px-3 py-1 mb-5"
-          >
-            <div class="w-1.5 h-1.5 rounded-full bg-white/80"></div>
-            <span
-              class="text-[10px] tracking-[2px] uppercase text-white/50 font-medium"
-              >Why Arvish</span
-            >
-          </div>
-
-          <h2
-            class="font-[Playfair_Display] text-[30px] sm:text-[40px] md:text-[52px] leading-[1.2] text-white font-semibold max-w-[560px] mb-4"
-          >
-            The Difference<br />
-            <em class="italic text-[#c4a062]">You'll Feel</em>
-          </h2>
-
-          <p
-            class="text-[13.5px] md:text-[15px] text-white/45 max-w-[480px] leading-relaxed"
-          >
-            Hundreds of clients choose us — not just once, but again and again.
-            Here's what sets us apart from the rest.
           </p>
-        </div>
-
-        <div
-          class="why-reveal grid grid-cols-1 lg:grid-cols-5 border border-white/[0.07] rounded-2xl overflow-hidden"
-          style="transition-delay: 0.1s"
-        >
-          <div
-            class="why-featured-card lg:col-span-2 relative bg-white/[0.02] p-7 md:p-9 flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-white/[0.07] transition-colors duration-300 hover:bg-[#c4a062]/5 overflow-hidden"
-          >
-            <div
-              class="absolute -bottom-16 -right-16 w-64 h-64 rounded-full border border-[#c4a062]/10 pointer-events-none"
-            ></div>
-            <div
-              class="absolute -bottom-28 -right-28 w-96 h-96 rounded-full border border-[#c4a062]/05 pointer-events-none"
-            ></div>
-
-            <div>
-              <div
-                class="font-[Playfair_Display] text-[72px] md:text-[96px] font-semibold text-[#c4a062]/25 leading-none mb-4 select-none"
-              >
-                01
-              </div>
-
-              <div
-                class="w-12 h-12 rounded-xl bg-[#c4a062]/10 border border-[#c4a062]/20 flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110"
-              >
-                <img src="./images/verified.png" class="w-6" alt="" />
-              </div>
-
-              <h3
-                class="font-[Playfair_Display] text-[20px] md:text-[24px] text-white font-semibold mb-3 leading-snug"
-              >
-                100% Confidential<br />& Secure
-              </h3>
-              <p
-                class="text-[11.5px] md:text-[13px] text-white/45 leading-relaxed"
-              >
-                Your data, your projects, your identity — completely protected
-                under strict NDAs. Every file, conversation, and detail stays
-                private, always. Zero breaches in 5 years of operation.
-              </p>
-            </div>
-
-            <div class="border-t border-white/[0.07] pt-5 flex items-end gap-3">
-              <span
-                class="font-[Playfair_Display] text-[38px] text-[#c4a062] font-semibold leading-none"
-                >0</span
-              >
-              <span
-                class="text-[11px] text-white/35 uppercase tracking-[1px] leading-snug pb-1"
-                >Data breaches<br />in 5 years</span
-              >
-            </div>
-          </div>
-
-          <div
-            class="lg:col-span-3 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3"
-          >
-            <div
-              class="why-card relative bg-white/[0.015] px-3 py-4 lg:p-6 border-b border-r border-white/[0.07] transition-colors duration-300 hover:bg-[#c4a062]/[0.04] overflow-hidden"
-            >
-              <div
-                class="w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mb-4 transition-all duration-300 hover:bg-[#c4a062]/15"
-              >
-                <img src="./images/clock.png" class="w-3.5" alt="" />
-              </div>
-              <div class="text-[13px] font-semibold text-white mb-2">
-                On-Time Delivery
-              </div>
-              <p
-                class="lg:text-[11.5px] text-[10px] text-white/40 leading-relaxed"
-              >
-                99.2% on-time rate across 5000+ successfully delivered projects.
-                Deadlines are strictly sacred to us.
-              </p>
-            </div>
-
-            <div
-              class="why-card relative bg-white/[0.015] px-3 py-4 lg:p-6 border-b border-r border-white/[0.07] transition-colors duration-300 hover:bg-[#c4a062]/[0.04] overflow-hidden"
-            >
-              <div
-                class="w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mb-4"
-              >
-                <img src="./images/user.png" class="w-4" alt="" />
-              </div>
-              <div class="text-[13px] font-semibold text-white mb-2">
-                Expert Team
-              </div>
-              <p
-                class="lg:text-[11.5px] text-[10px] text-white/40 leading-relaxed"
-              >
-                Specialists with advanced degrees and years of real industry
-                experience, not just theory.
-              </p>
-            </div>
-
-            <div
-              class="why-card relative bg-white/[0.015] border-r px-3 py-4 lg:p-6 border-b border-white/[0.07] transition-colors duration-300 hover:bg-[#c4a062]/[0.04] overflow-hidden"
-            >
-              <div
-                class="w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mb-4"
-              >
-                <img src="./images/trend.png" class="w-3.5" alt="" />
-              </div>
-              <div class="text-[13px] font-semibold text-white mb-2">
-                Scalable Solutions
-              </div>
-              <p
-                class="lg:text-[11.5px] text-[10px] text-white/40 leading-relaxed"
-              >
-                From a single assignment to an enterprise IT rollout — we scale
-                seamlessly with your needs.
-              </p>
-            </div>
-
-            <div
-              class="why-card relative bg-white/[0.015] px-3 py-4 lg:p-6 border-r border-white/[0.07] transition-colors border-b duration-300 hover:bg-[#c4a062]/[0.04] overflow-hidden"
-            >
-              <div
-                class="w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mb-4"
-              >
-                <img src="./images/checked.png" class="w-3.5" alt="" />
-              </div>
-              <div class="text-[13px] font-semibold text-white mb-2">
-                Quality Guaranteed
-              </div>
-              <p
-                class="lg:text-[11.5px] text-[10px] text-white/40 leading-relaxed"
-              >
-                Not satisfied? We revise until you are — free of charge. Your
-                satisfaction is the benchmark.
-              </p>
-            </div>
-
-            <div
-              class="why-card relative bg-white/[0.015] px-3 py-4 lg:p-6 border-r border-white/[0.07] transition-colors duration-300 hover:bg-[#c4a062]/[0.04] overflow-hidden"
-            >
-              <div
-                class="w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mb-4"
-              >
-                <img src="./images/dollar.png" class="w-4" alt="" />
-              </div>
-              <div class="text-[13px] font-semibold text-white mb-2">
-                Transparent Pricing
-              </div>
-              <p
-                class="lg:text-[11.5px] text-[10px] text-white/40 leading-relaxed"
-              >
-                No hidden fees. Clear quote upfront — you pay only what was
-                agreed, nothing more.
-              </p>
-            </div>
-
-            <div
-              class="why-card relative bg-white/[0.015] px-3 py-4 lg:p-6 border-white/[0.07] transition-colors duration-300 hover:bg-[#c4a062]/[0.04] overflow-hidden"
-            >
-              <div
-                class="w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mb-4"
-              >
-                <img
-                  src="./images/customer-support (1).png"
-                  class="w-4"
-                  alt=""
-                />
-              </div>
-              <div class="text-[13px] font-semibold text-white mb-2">
-                Dedicated Support
-              </div>
-              <p
-                class="lg:text-[11.5px] text-[10px] text-white/40 leading-relaxed"
-              >
-                A personal account manager for every client. WhatsApp, call,
-                email — we actually respond.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="why-reveal mt-8 border border-white/[0.07] rounded-xl overflow-hidden flex flex-col sm:flex-row"
-          style="transition-delay: 0.2s"
-        >
-          <div
-            class="flex-1 flex items-center gap-3 px-5 py-4 border-b sm:border-b-0 sm:border-r border-white/[0.07] hover:bg-white/[0.02] transition-colors duration-200"
-          >
-            <div
-              class="w-8 h-8 rounded-lg bg-[#c4a062]/10 border border-[#c4a062]/15 flex items-center justify-center flex-shrink-0"
-            >
-              <img src="./images/verified.png" class="w-4" alt="" />
-            </div>
-            <div>
-              <strong class="block text-white text-[12.5px] font-semibold"
-                >NDA Protected</strong
-              >
-              <span class="text-white/40 text-[11px]"
-                >Every project, every client</span
-              >
-            </div>
-          </div>
-
-          <div
-            class="flex-1 flex items-center gap-3 px-5 py-4 border-b sm:border-b-0 sm:border-r border-white/[0.07] hover:bg-white/[0.02] transition-colors duration-200"
-          >
-            <div
-              class="w-8 h-8 rounded-lg bg-[#c4a062]/10 border border-[#c4a062]/15 flex items-center justify-center flex-shrink-0"
-            >
-              <img src="./images/trend.png" class="w-3.5" alt="" />
-            </div>
-            <div>
-              <strong class="block text-white text-[12.5px] font-semibold"
-                >500+ Projects Done</strong
-              >
-              <span class="text-white/40 text-[11px]"
-                >Across 12+ industries</span
-              >
-            </div>
-          </div>
-
-          <div
-            class="flex-1 flex items-center gap-3 px-5 py-4 border-b sm:border-b-0 sm:border-r border-white/[0.07] hover:bg-white/[0.02] transition-colors duration-200"
-          >
-            <div
-              class="w-8 h-8 rounded-lg bg-[#c4a062]/10 border border-[#c4a062]/15 flex items-center justify-center flex-shrink-0"
-            >
-              <img src="./images/clock.png" class="w-3.5" alt="" />
-            </div>
-            <div>
-              <strong class="block text-white text-[12.5px] font-semibold"
-                >24hr Turnaround</strong
-              >
-              <span class="text-white/40 text-[11px]"
-                >Rush delivery available</span
-              >
-            </div>
-          </div>
-
-          <div
-            class="flex-1 flex items-center gap-3 px-5 py-4 hover:bg-white/[0.02] transition-colors duration-200"
-          >
-            <div
-              class="w-8 h-8 rounded-lg bg-[#c4a062]/10 border border-[#c4a062]/15 flex items-center justify-center flex-shrink-0"
-            >
-              <img
-                src="./images/checked.png
-                "
-                class="w-3.5"
-                alt=""
-              />
-            </div>
-            <div>
-              <strong class="block text-white text-[12.5px] font-semibold"
-                >98% Satisfaction</strong
-              >
-              <span class="text-white/40 text-[11px]"
-                >Verified client reviews</span
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Section -->
-    <section
-      id="services"
-      class="py-16 md:py-24 px-5 md:px-12 bg-white border-t border-black/10"
-    >
-      <!-- Header -->
-      <div class="mb-10 srv-reveal">
-        <div
-          class="inline-flex items-center gap-2 border border-black/40 rounded-full px-4 py-1 mb-5"
-        >
-          <div class="w-[6px] h-[6px] bg-black rounded-full"></div>
-          <span
-            class="text-[10px] tracking-[2px] uppercase text-black/60 font-medium"
-            >What We Offer</span
-          >
-        </div>
-
-        <h2
-          class="font-[Playfair_Display] text-[30px] sm:text-[40px] md:text-[50px] leading-tight font-semibold max-w-[560px] mb-3"
-        >
-          Our <em>Core</em><br /><span class="text-[#c4a062]">Services</span>
-        </h2>
-
-        <p
-          class="text-[13.5px] md:text-[16px] text-black max-w-[580px] leading-relaxed"
-        >
-          Comprehensive academic assistance across all subjects and levels —
-          designed for students who demand quality, accuracy, and on-time
-          delivery.
-        </p>
-      </div>
-
-      <!-- Grid -->
-      <div
-        class="grid srv-reveal grid-cols-1 lg:grid-cols-3 gap-[1px] bg-black/10 border border-black/10 rounded-xl overflow-hidden"
-      >
-        <!-- CARD 1: Assignment Help -->
-        <div
-          class="service-card group bg-white p-6 md:p-9 relative overflow-hidden hover:bg-[#c4a0620a] transition"
-        >
-          <div
-            class="text-[11px] tracking-[2px] text-black/25 mb-5 font-[Playfair_Display]"
-          >
-            01
-          </div>
-          <div
-            class="w-11 h-11 rounded-lg bg-gray-200/50 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#c4a0622e] transition"
-          >
-            <img src="./images/help.png" class="w-6" alt="" />
-          </div>
-          <h3 class="text-[15px] md:text-[16px] font-semibold mb-2">
-            Assignment Help
-          </h3>
-          <p
-            class="text-[12px] md:text-[13px] text-black/60 leading-relaxed mb-5"
-          >
-            Expert academic writing across all subjects and levels.
-            Well-researched, plagiarism-free assignments tailored to your
-            university's guidelines — on time, every time.
+          <p>
+            Under Archi's leadership, the team has delivered thousands of
+            projects: academic writing, custom software, web development and
+            enterprise IT consulting.
           </p>
-          <div class="flex flex-wrap gap-1 mb-5">
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Essays</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Research</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Reports</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Case Study</span
-            >
-          </div>
-          <a
-            class="flex items-center gap-1 text-[12px] font-medium opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition"
-          >
-            Learn More <img class="w-2.5" src="./images/next.png" alt="" />
-          </a>
-        </div>
-
-        <!-- CARD 2: Dissertation & Thesis -->
-        <div
-          class="service-card group bg-white p-6 md:p-9 relative overflow-hidden hover:bg-[#c4a0620a] transition"
-        >
-          <div
-            class="text-[11px] tracking-[2px] text-black/25 mb-5 font-[Playfair_Display]"
-          >
-            02
-          </div>
-          <div
-            class="w-11 h-11 rounded-lg bg-gray-200/50 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#c4a0622e] transition"
-          >
-            <img src="./images/computing.png" class="w-6" alt="" />
-          </div>
-          <h3 class="text-[15px] md:text-[16px] font-semibold mb-2">
-            Dissertation & Thesis
-          </h3>
-          <p
-            class="text-[12px] md:text-[13px] text-black/60 leading-relaxed mb-5"
-          >
-            End-to-end dissertation and thesis support — from topic selection
-            and proposal to final chapter. Fully referenced, properly
-            structured, and deadline-ready.
+          <span class="tag">Academic Consulting</span
+          ><span class="tag">IT Strategy</span
+          ><span class="tag">Business Growth</span
+          ><span class="tag">Client Success</span><br />
+          <button class="btn">Work With Us</button
+          ><button class="btn">Our Story</button>
+        </td>
+        <td style="width: 50%">
+          <img
+            class="photo"
+            src="./images/vishal.jpeg"
+            alt="Vishal Agrawal, Managing Director, Arvish Technologies"
+          />
+          <h3>Vishal Agrawal</h3>
+          <p>
+            <b>Managing Director</b><br />Arvish Technologies, Indore, India
           </p>
-          <div class="flex flex-wrap gap-1 mb-5">
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Proposal</span
+          <p>
+            <i
+              >"My job is to build systems that scale. From operations to
+              technology, everything keeps running, without anyone saying 'Sir,
+              small problem'."</i
             >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Literature Review</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Methodology</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Editing</span
-            >
-          </div>
-          <a
-            class="flex items-center gap-1 text-[12px] font-medium opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition"
-          >
-            Learn More <img class="w-2.5" src="./images/next.png" alt="" />
-          </a>
-        </div>
-
-        <!-- CARD 3: Coding Assignments -->
-        <div
-          class="service-card group bg-white p-6 md:p-9 relative overflow-hidden hover:bg-[#c4a0620a] transition"
-        >
-          <div
-            class="text-[11px] tracking-[2px] text-black/25 mb-5 font-[Playfair_Display]"
-          >
-            03
-          </div>
-          <div
-            class="w-11 h-11 rounded-lg bg-gray-200/50 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#c4a0622e] transition"
-          >
-            <img src="./images/coding.png" class="w-6" alt="" />
-          </div>
-          <h3 class="text-[15px] md:text-[16px] font-semibold mb-2">
-            Coding Assignments
-          </h3>
-          <p
-            class="text-[12px] md:text-[13px] text-black/60 leading-relaxed mb-5"
-          >
-            Programming assignments across all languages and frameworks. Clean,
-            commented, and well-documented code — submitted before your deadline
-            with full explanation.
           </p>
-          <div class="flex flex-wrap gap-1 mb-5">
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Python</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Java</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >C++</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Web Dev</span
-            >
-          </div>
-          <a
-            class="flex items-center gap-1 text-[12px] font-medium opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition"
-          >
-            Learn More <img class="w-2.5" src="./images/next.png" alt="" />
-          </a>
-        </div>
-
-        <!-- CARD 4: Research & Data Analysis -->
-        <div
-          class="service-card group bg-white p-6 md:p-9 relative overflow-hidden hover:bg-[#c4a0620a] transition"
-        >
-          <div
-            class="text-[11px] tracking-[2px] text-black/25 mb-5 font-[Playfair_Display]"
-          >
-            04
-          </div>
-          <div
-            class="w-11 h-11 rounded-lg bg-gray-200/50 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#c4a0622e] transition"
-          >
-            <img src="./images/analysis.png" class="w-6" alt="" />
-          </div>
-          <h3 class="text-[15px] md:text-[16px] font-semibold mb-2">
-            Research & Data Analysis
-          </h3>
-          <p
-            class="text-[12px] md:text-[13px] text-black/60 leading-relaxed mb-5"
-          >
-            Statistical analysis, data interpretation, and research paper
-            support. We work with SPSS, Excel, R, and Python to deliver
-            accurate, well-presented results.
+          <p>
+            Vishal runs the operations and technical backbone: delivery
+            excellence, team performance and strategic IT partnerships.
           </p>
-          <div class="flex flex-wrap gap-1 mb-5">
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >SPSS</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Excel</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >R</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Statistics</span
-            >
-          </div>
-          <a
-            class="flex items-center gap-1 text-[12px] font-medium opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition"
-          >
-            Learn More <img class="w-2.5" src="./images/next.png" alt="" />
-          </a>
-        </div>
+          <span class="tag">Operations</span
+          ><span class="tag">IT Infrastructure</span
+          ><span class="tag">Web Development</span
+          ><span class="tag">Team Leadership</span><br />
+          <button class="btn">Work With Us</button
+          ><button class="btn">Our Story</button>
+        </td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <td>
+          <img class="icon" src="./images/security.png" alt="" />
+          <b>Integrity First</b><br />We do what we say. Unlike politicians.
+        </td>
+        <td>
+          <img class="icon" src="./images/star.png" alt="" />
+          <b>Excellence Always</b><br />"Good enough" is not in our dictionary.
+        </td>
+        <td>
+          <img class="icon" src="./images/user (1).png" alt="" />
+          <b>Client-Centric</b><br />Your goals are our goals. Your tension is
+          our tension.
+        </td>
+      </tr>
+    </table>
 
-        <!-- CARD 5: Proofreading & Editing -->
-        <div
-          class="service-card group bg-white p-6 md:p-9 relative overflow-hidden hover:bg-[#c4a0620a] transition"
-        >
-          <div
-            class="text-[11px] tracking-[2px] text-black/25 mb-5 font-[Playfair_Display]"
-          >
-            05
-          </div>
-          <div
-            class="w-11 h-11 rounded-lg bg-gray-200/50 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#c4a0622e] transition"
-          >
-            <img src="./images/technical-support.png" class="w-6" alt="" />
-          </div>
-          <h3 class="text-[15px] md:text-[16px] font-semibold mb-2">
-            Proofreading & Editing
-          </h3>
-          <p
-            class="text-[12px] md:text-[13px] text-black/60 leading-relaxed mb-5"
-          >
-            Professional proofreading and editing to polish your work. Grammar,
-            structure, flow, referencing — everything checked and corrected to
-            meet academic standards.
-          </p>
-          <div class="flex flex-wrap gap-1 mb-5">
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Grammar</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Referencing</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Structure</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >APA / Harvard</span
-            >
-          </div>
-          <a
-            class="flex items-center gap-1 text-[12px] font-medium opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition"
-          >
-            Learn More <img class="w-2.5" src="./images/next.png" alt="" />
-          </a>
-        </div>
-
-        <!-- CARD 6: 24/7 Support -->
-        <div
-          class="service-card group bg-white p-6 md:p-9 relative overflow-hidden hover:bg-[#c4a0620a] transition"
-        >
-          <div
-            class="text-[11px] tracking-[2px] text-black/25 mb-5 font-[Playfair_Display]"
-          >
-            06
-          </div>
-          <div
-            class="w-11 h-11 rounded-lg bg-gray-200/50 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#c4a0622e] transition"
-          >
-            <img src="./images/customer-support.png" class="w-6" alt="" />
-          </div>
-          <h3 class="text-[15px] md:text-[16px] font-semibold mb-2">
-            24/7 Student Support
-          </h3>
-          <p
-            class="text-[12px] md:text-[13px] text-black/60 leading-relaxed mb-5"
-          >
-            Round-the-clock academic support whenever you need it. Dedicated
-            experts, quick turnaround, unlimited revisions, and guaranteed
-            satisfaction on every order.
-          </p>
-          <div class="flex flex-wrap gap-1 mb-5">
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Live Chat</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >WhatsApp</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Email</span
-            >
-            <span
-              class="text-[10px] uppercase border px-2 py-1 rounded text-black/50"
-              >Revisions</span
-            >
-          </div>
-          <a
-            class="flex items-center gap-1 text-[12px] font-medium opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition"
-          >
-            Learn More <img class="w-2.5" src="./images/next.png" alt="" />
-          </a>
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <div
-        class="mt-12 srv-reveal p-6 border border-black/10 rounded-lg flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between bg-gray-50"
-      >
-        <p class="text-[14px] text-black/60 leading-relaxed max-w-[400px]">
-          <strong class="text-black font-semibold"
-            >Not sure which service you need?</strong
-          ><br />
-          Talk to our academic experts — free consultation, no commitment.
-        </p>
-        <button
-          class="bg-black text-white border border-black px-6 py-2 text-[13px] rounded-md hover:bg-transparent hover:text-black transition"
-        >
-          Get Free Consultation
-        </button>
-      </div>
-    </section>
-    <section id="process" class="bg-white relative overflow-hidden">
-      <!-- Top border -->
-      <div class="w-full h-px bg-black/[0.07]"></div>
-
-      <div class="px-5 md:px-12 py-16 md:py-24 relative z-10">
-        <!-- ── Header ── -->
-        <div
-          class="process-reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16"
-        >
-          <div>
-            <!-- Badge -->
-            <div
-              class="inline-flex items-center gap-2 border border-black/35 rounded-full px-3 py-1 mb-5"
-            >
-              <div class="w-1.5 h-1.5 rounded-full bg-black"></div>
-              <span
-                class="text-[10px] tracking-[2px] uppercase text-black/60 font-medium"
-                >How It Works</span
-              >
-            </div>
-
-            <h2
-              class="font-[Playfair_Display] text-[30px] sm:text-[40px] md:text-[50px] leading-[1.2] text-black font-semibold max-w-[520px]"
-            >
-              Simple Steps,<br />
-              <em class="italic text-[#c4a062]">Extraordinary</em> Results
-            </h2>
-          </div>
-
-          <p
-            class="text-[13.5px] md:text-[14.5px] text-black/55 max-w-[340px] leading-relaxed md:text-right md:pb-2"
-          >
-            From your first message to final delivery — a clear, streamlined
-            process built around your timeline.
-          </p>
-        </div>
-
-        <div
-          class="process-reveal hidden md:block"
-          style="transition-delay: 0.1s"
-        >
-          <div class="grid grid-cols-5 mb-0">
-            <div class="flex flex-col items-center">
-              <div
-                class="w-10 h-10 rounded-full border-2 border-black bg-black flex items-center justify-center z-10"
-              >
-                <span
-                  class="font-[Playfair_Display] text-white text-sm font-semibold"
-                  >1</span
-                >
-              </div>
-            </div>
-            <!-- Connector -->
-            <div class="flex flex-col items-center">
-              <div
-                class="w-10 h-10 rounded-full border-2 border-black/20 bg-white flex items-center justify-center z-10 mt-0"
-              >
-                <span
-                  class="font-[Playfair_Display] text-black/40 text-sm font-semibold"
-                  >2</span
-                >
-              </div>
-            </div>
-            <div class="flex flex-col items-center">
-              <div
-                class="w-10 h-10 rounded-full border-2 border-black/20 bg-white flex items-center justify-center z-10"
-              >
-                <span
-                  class="font-[Playfair_Display] text-black/40 text-sm font-semibold"
-                  >3</span
-                >
-              </div>
-            </div>
-            <div class="flex flex-col items-center">
-              <div
-                class="w-10 h-10 rounded-full border-2 border-black/20 bg-white flex items-center justify-center z-10"
-              >
-                <span
-                  class="font-[Playfair_Display] text-black/40 text-sm font-semibold"
-                  >4</span
-                >
-              </div>
-            </div>
-            <div class="flex flex-col items-center">
-              <div
-                class="w-10 h-10 rounded-full border-2 border-black/20 bg-white flex items-center justify-center z-10"
-              >
-                <span
-                  class="font-[Playfair_Display] text-black/40 text-sm font-semibold"
-                  >5</span
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="relative -mt-5 mb-0 flex items-center px-5">
-            <div
-              class="w-full h-px border-t border-dashed border-black/15 step-line"
-            ></div>
-          </div>
-        </div>
-
-        <div
-          class="process-reveal grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 border border-black/[0.08] rounded-2xl overflow-hidden"
-          style="transition-delay: 0.15s"
-        >
-          <!-- Step 1 -->
-          <div
-            class="step-card border-b lg:border-b-0 lg:border-r border-black/[0.08] px-3 py-4 md:p-7 cursor-default"
-          >
-            <div
-              class="step-num font-[Playfair_Display] text-[42px] font-semibold text-black/08 leading-none mb-4 select-none"
-            >
-              01
-            </div>
-            <div
-              class="step-icon w-10 h-10 rounded-xl bg-black/[0.06] flex items-center justify-center mb-4"
-            >
-              <img src="./images/message.png" class="w-5" alt="" />
-            </div>
-            <div
-              class="text-[11.5px] lg:text-[13.5px] font-semibold text-black mb-2 leading-snug"
-            >
-              Share Your Requirements
-            </div>
-            <p
-              class="lg:text-[11.5px] text-[10px] text-black/50 leading-relaxed"
-            >
-              Tell us what you need — assignment topic, project scope, deadline,
-              or tech stack. The more detail, the better.
-            </p>
-            <div class="mt-4 pt-4 border-t border-black/[0.06]">
-              <span
-                class="text-[10px] uppercase tracking-[1.5px] text-black/30 font-medium"
-                >Step One</span
-              >
-            </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div
-            class="step-card border-b lg:border-b-0 lg:border-r border-black/[0.08] px-3 py-4 md:p-7 cursor-default"
-          >
-            <div
-              class="step-num font-[Playfair_Display] text-[42px] font-semibold text-black/08 leading-none mb-4 select-none"
-            >
-              02
-            </div>
-            <div
-              class="step-icon w-10 h-10 rounded-xl bg-black/[0.06] flex items-center justify-center mb-4"
-            >
-              <img
-                src="./images/search-interface-symbol.png"
-                class="w-4"
-                alt=""
-              />
-            </div>
-            <div
-              class="text-[11.5px] lg:text-[13.5px] font-semibold text-black mb-2 leading-snug"
-            >
-              Free Consultation & Quote
-            </div>
-            <p
-              class="lg:text-[11.5px] text-[10px] text-black/50 leading-relaxed"
-            >
-              Our expert reviews your brief, asks any clarifying questions, and
-              sends a transparent quote — no hidden charges.
-            </p>
-            <div class="mt-4 pt-4 border-t border-black/[0.06]">
-              <span
-                class="text-[10px] uppercase tracking-[1.5px] text-black/30 font-medium"
-                >Step Two</span
-              >
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div
-            class="step-card col-span-2 lg:col-span-1 border-b lg:border-b-0 lg:border-r border-black/[0.08] p-6 md:p-7 cursor-default bg-black group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-          >
-            <!-- Step Number -->
-            <div
-              class="step-num font-[Playfair_Display] text-[42px] font-semibold text-white/50 leading-none mb-4 select-none transition-all duration-300 group-hover:text-white/20"
-            >
-              03
-            </div>
-
-            <!-- Icon -->
-            <div
-              class="step-icon w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-4 transition-all duration-300 group-hover:bg-[#c4a062]/20 group-hover:scale-110"
-            >
-              <img src="./images/code.png" class="w-5" alt="" />
-            </div>
-
-            <!-- Title -->
-            <div
-              class="text-[11.5px] lg:text-[13.5px] font-semibold text-white mb-2 leading-snug transition-all duration-300 group-hover:text-[#c4a062] group-hover:translate-x-[2px]"
-            >
-              Expert Execution Begins
-            </div>
-
-            <!-- Description -->
-            <p
-              class="lg:text-[11.5px] text-[10px] text-white/45 leading-relaxed transition-all duration-300 group-hover:text-black"
-            >
-              Our specialist gets to work researching, writing, coding, or
-              building. You get real-time updates as we progress.
-            </p>
-
-            <!-- Footer -->
-            <div
-              class="mt-4 pt-4 border-t border-white/[0.08] transition-all duration-300 group-hover:border-white/20"
-            >
-              <span
-                class="text-[10px] uppercase tracking-[1.5px] text-[#c4a062] font-medium transition-all duration-300 group-hover:tracking-[2px]"
-              >
-                Core Step
-              </span>
-            </div>
-          </div>
-          <!-- Step 4 -->
-          <div
-            class="step-card border-b sm:border-b-0 lg:border-r border-black/[0.08] px-3 py-4 md:p-7 cursor-default"
-          >
-            <div
-              class="step-num font-[Playfair_Display] text-[42px] font-semibold text-black/08 leading-none mb-4 select-none"
-            >
-              04
-            </div>
-            <div
-              class="step-icon w-10 h-10 rounded-xl bg-black/[0.06] flex items-center justify-center mb-4"
-            >
-              <img src="./images/view.png" class="w-5" alt="" />
-            </div>
-            <div
-              class="text-[11.5px] lg:text-[13.5px] font-semibold text-black mb-2 leading-snug"
-            >
-              Review & Revisions
-            </div>
-            <p
-              class="lg:text-[11.5px] text-[10px] text-black/50 leading-relaxed"
-            >
-              You review the deliverable. Not 100% satisfied? Request unlimited
-              revisions refine until it's exactly right.
-            </p>
-            <div class="mt-4 pt-4 border-t border-black/[0.06]">
-              <span
-                class="text-[10px] uppercase tracking-[1.5px] text-black/30 font-medium"
-                >Step Four</span
-              >
-            </div>
-          </div>
-
-          <!-- Step 5 -->
-          <div class="step-card px-3 py-4 md:p-7 cursor-default">
-            <div
-              class="step-num font-[Playfair_Display] text-[42px] font-semibold text-black/08 leading-none mb-4 select-none"
-            >
-              05
-            </div>
-            <div
-              class="step-icon w-10 h-10 rounded-xl bg-black/[0.06] flex items-center justify-center mb-4"
-            >
-              <img src="./images/check.png" class="w-5" alt="" />
-            </div>
-            <div
-              class="text-[11.5px] lg:text-[13.5px] font-semibold text-black mb-2 leading-snug"
-            >
-              Final Delivery
-            </div>
-            <p
-              class="lg:text-[11.5px] text-[10px] text-black/50 leading-relaxed"
-            >
-              Your polished, ready-to-use deliverable lands in your inbox on
-              time, every time, with full delivery support.
-            </p>
-            <div class="mt-4 pt-4 border-t border-black/[0.06]">
-              <span
-                class="text-[10px] uppercase tracking-[1.5px] text-black/30 font-medium"
-                >Step Five</span
-              >
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="process-reveal mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 border border-black/[0.08] rounded-xl px-6 py-5 bg-black/[0.02]"
-          style="transition-delay: 0.2s"
-        >
-          <div class="flex items-center gap-4">
-            <!-- <div class="flex -space-x-3.5">
-              <div
-                class="w-8 h-8 rounded-full bg-black/10 border-2 border-white flex items-center justify-center text-[9px] font-semibold text-black/40"
-              ></div>
-              <div
-                class="w-8 h-8 rounded-full bg-black/15 border-2 border-white flex items-center justify-center text-[9px] font-semibold text-black/50"
-              ></div>
-              <div
-                class="w-8 h-8 rounded-full bg-black/20 border-2 border-white flex items-center justify-center text-[9px] font-semibold text-black/60"
-              ></div>
-              <div
-                class="w-8 h-8 rounded-full bg-black border-2 border-white flex items-center justify-center"
-              >
-                <span class="text-white text-[9px] font-semibold">+</span>
-              </div>
-            </div> -->
-            <div>
-              <div class="text-[13px] font-semibold text-black">
-                500+ clients onboarded
-              </div>
-              <div class="text-[11px] text-black/45">
-                Average response time under 30 minutes
-              </div>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3 w-full sm:w-auto">
-            <button
-              class="process-cta-btn flex-1 sm:flex-none bg-black text-white border border-black rounded-md px-5 py-2.5 text-[13px] font-medium tracking-wide hover:bg-transparent hover:text-black cursor-pointer"
-            >
-              Start Project
-            </button>
-            <button
-              class="process-cta-btn flex-1 sm:flex-none border border-black/20 text-black rounded-md px-5 py-2.5 text-[13px] font-medium tracking-wide hover:border-black cursor-pointer bg-transparent"
-            >
-              Learn More
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="bg-white relative overflow-hidden">
-      <div class="w-full h-px bg-black/[0.07]"></div>
-
-      <div class="px-5 md:px-12 py-16 md:py-24">
-        <div class="about-reveal mb-12 md:mb-16">
-          <div
-            class="inline-flex items-center gap-2 border border-black/35 rounded-full px-3 py-1 mb-5"
-          >
-            <div class="w-1.5 h-1.5 rounded-full bg-black/80 pulse-gold"></div>
-            <span
-              class="text-[10px] tracking-[2px] uppercase text-black/60 font-medium"
-              >About Us</span
-            >
-          </div>
-          <h2
-            class="font-[Playfair_Display] text-[30px] sm:text-[40px] md:text-[50px] leading-[1.2] text-black font-semibold max-w-[800px]"
-          >
-            Crafting Digital Experiences <br />
-            That <em class="italic text-[#c4a062]">Matter</em>
-          </h2>
-        </div>
-
-        <div
-          class="about-reveal grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5"
-          style="transition-delay: 0.08s"
-        >
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-black/[0.08] rounded-2xl overflow-hidden"
-          >
-            <div
-              class="relative bg-black/[0.02] border-b md:border-b-0 md:border-r border-black/[0.08] overflow-hidden min-h-[340px]"
-            >
-              <div class="ceo-img-wrap w-full h-full absolute inset-0">
-                <img
-                  src="./images/archi.jpeg"
-                  alt="Archi Sahni – CEO, Arvish Technologies"
-                  class="w-full h-full object-cover object-center"
-                />
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
-                ></div>
-              </div>
-
-              <div
-                class="absolute bottom-0 left-0 right-0 p-5 md:px-6 md:py-5 z-10 bg-black/10 backdrop-blur-md"
-              >
-                <h3
-                  class="font-[Playfair_Display] block text-[20px] md:text-[24px] text-white font-semibold leading-tight about-name-line"
-                >
-                  Archi Sahni
-                </h3>
-                <p class="text-[11px] text-white/55 mt-1 tracking-wide">
-                  Arvish Technologies · Indore, India
-                </p>
-                <div
-                  class="inline-flex mt-2.5 items-center gap-1.5 bg-[#c4a062]/20 border border-[#c4a062]/30 rounded-full px-3 py-1"
-                >
-                  <div class="w-1.5 h-1.5 rounded-full bg-[#c4a062]"></div>
-                  <span
-                    class="text-[10px] text-[#c4a062] uppercase tracking-[1.5px] font-medium"
-                    >Founder & CEO</span
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 flex flex-col justify-between gap-5">
-              <div>
-                <p
-                  class="about-quote text-[12.5px] text-black/60 leading-[1.85] mb-3"
-                >
-                  We started Arvish Technologies with one belief — every student
-                  and every business deserves access to world-class expertise,
-                  without compromise.
-                </p>
-                <p class="text-[12px] text-black/45 leading-relaxed">
-                  Under Archi's leadership, the team has delivered thousands of
-                  projects spanning academic writing, custom software, web
-                  development, and enterprise IT consulting.
-                </p>
-              </div>
-
-              <div>
-                <p
-                  class="text-[10px] uppercase tracking-[2px] text-black/35 mb-2.5 font-medium"
-                >
-                  Expertise
-                </p>
-                <div class="flex flex-wrap gap-1.5">
-                  <span
-                    class="about-tag text-[10px] border border-black/15 rounded-md px-2.5 py-1 text-black/55 cursor-default"
-                    >Academic Consulting</span
-                  >
-                  <span
-                    class="about-tag text-[10px] border border-black/15 rounded-md px-2.5 py-1 text-black/55 cursor-default"
-                    >IT Strategy</span
-                  >
-                  <span
-                    class="about-tag text-[10px] border border-black/15 rounded-md px-2.5 py-1 text-black/55 cursor-default"
-                    >Business Growth</span
-                  >
-                  <span
-                    class="about-tag text-[10px] border border-black/15 rounded-md px-2.5 py-1 text-black/55 cursor-default"
-                    >Client Success</span
-                  >
-                </div>
-              </div>
-
-              <div class="flex gap-2">
-                <button
-                  class="flex-1 bg-black text-white border border-black rounded-md px-4 py-2 text-[12px] font-medium hover:bg-transparent hover:text-black transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                >
-                  Work With Us
-                </button>
-                <button
-                  class="flex-1 border border-black/20 text-black rounded-md px-4 py-2 text-[12px] font-medium hover:border-black transition-all duration-200 hover:-translate-y-0.5 cursor-pointer bg-transparent flex gap-1.5 items-center justify-center"
-                >
-                  Our Story <img src="./images/next.png" class="w-2" alt="" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- ── CARD 2: Vishal Agrawal (MD) ── -->
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-black/[0.08] rounded-2xl overflow-hidden"
-          >
-            <!-- Image -->
-            <div
-              class="relative bg-black/[0.02] border-b md:border-b-0 md:border-r border-black/[0.08] overflow-hidden min-h-[340px]"
-            >
-              <div class="ceo-img-wrap w-full h-full absolute inset-0">
-                <img
-                  src="./images/vishal.jpeg"
-                  alt="Vishal Agrawal – Managing Director, Arvish Technologies"
-                  class="w-full h-full object-cover object-top"
-                />
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
-                ></div>
-              </div>
-
-              <div
-                class="absolute bottom-0 left-0 right-0 p-5 md:px-6 md:py-5 z-10 bg-black/10 backdrop-blur-md"
-              >
-                <h3
-                  class="font-[Playfair_Display] block text-[20px] md:text-[24px] text-white font-semibold leading-tight about-name-line"
-                >
-                  Vishal Agrawal
-                </h3>
-                <p class="text-[11px] text-white/55 mt-1 tracking-wide">
-                  Arvish Technologies · Indore, India
-                </p>
-                <div
-                  class="inline-flex mt-2.5 items-center gap-1.5 bg-[#c4a062]/20 border border-[#c4a062]/30 rounded-full px-3 py-1"
-                >
-                  <div class="w-1.5 h-1.5 rounded-full bg-[#c4a062]"></div>
-                  <span
-                    class="text-[10px] text-[#c4a062] uppercase tracking-[1.5px] font-medium"
-                    >Managing Director</span
-                  >
-                </div>
-              </div>
-            </div>
-
-            <div class="p-6 flex flex-col justify-between gap-5">
-              <div>
-                <p
-                  class="about-quote text-[12.5px] text-black/60 leading-[1.85] mb-3"
-                >
-                  My focus has always been on building systems that scale — from
-                  operations to technology, ensuring every client gets a
-                  seamless and consistent experience every time.
-                </p>
-                <p class="text-[12px] text-black/45 leading-relaxed">
-                  Vishal oversees the operational and technical backbone of
-                  Arvish Technologies, driving delivery excellence, team
-                  performance, and strategic IT partnerships.
-                </p>
-              </div>
-
-              <div>
-                <p
-                  class="text-[10px] uppercase tracking-[2px] text-black/35 mb-2.5 font-medium"
-                >
-                  Expertise
-                </p>
-                <div class="flex flex-wrap gap-1.5">
-                  <span
-                    class="about-tag text-[10px] border border-black/15 rounded-md px-2.5 py-1 text-black/55 cursor-default"
-                    >Operations</span
-                  >
-                  <span
-                    class="about-tag text-[10px] border border-black/15 rounded-md px-2.5 py-1 text-black/55 cursor-default"
-                    >IT Infrastructure</span
-                  >
-                  <span
-                    class="about-tag text-[10px] border border-black/15 rounded-md px-2.5 py-1 text-black/55 cursor-default"
-                    >Web Development</span
-                  >
-                  <span
-                    class="about-tag text-[10px] border border-black/15 rounded-md px-2.5 py-1 text-black/55 cursor-default"
-                    >Team Leadership</span
-                  >
-                </div>
-              </div>
-
-              <div class="flex gap-2">
-                <button
-                  class="flex-1 bg-black text-white border border-black rounded-md px-4 py-2 text-[12px] font-medium hover:bg-transparent hover:text-black transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                >
-                  Work With Us
-                </button>
-                <button
-                  class="flex-1 border border-black/20 text-black rounded-md px-4 py-2 text-[12px] font-medium hover:border-black transition-all duration-200 hover:-translate-y-0.5 cursor-pointer bg-transparent flex gap-1.5 items-center justify-center"
-                >
-                  Our Story <img src="./images/next.png" class="w-2" alt="" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="about-reveal mt-3 grid grid-cols-1 sm:grid-cols-3 border border-black/[0.08] rounded-xl overflow-hidden"
-          style="transition-delay: 0.2s"
-        >
-          <div
-            class="flex items-start gap-4 p-5 border-b sm:border-b-0 sm:border-r border-black/[0.08] hover:bg-black/[0.015] transition-colors duration-200"
-          >
-            <div
-              class="w-9 h-9 rounded-lg bg-black/[0.05] flex items-center justify-center flex-shrink-0 mt-0.5"
-            >
-              <img src="./images/security.png" class="w-4" alt="" />
-            </div>
-            <div>
-              <div class="text-[13px] font-semibold text-black mb-1">
-                Integrity First
-              </div>
-              <p class="text-[11.5px] text-black/45 leading-relaxed">
-                We do what we say, and say what we do. Every promise made is a
-                promise kept.
-              </p>
-            </div>
-          </div>
-
-          <div
-            class="flex items-start gap-4 p-5 border-b sm:border-b-0 sm:border-r border-black/[0.08] hover:bg-black/[0.015] transition-colors duration-200"
-          >
-            <div
-              class="w-9 h-9 rounded-lg bg-black/[0.05] flex items-center justify-center flex-shrink-0 mt-0.5"
-            >
-              <img src="./images/star.png" class="w-4" alt="" />
-            </div>
-            <div>
-              <div class="text-[13px] font-semibold text-black mb-1">
-                Excellence Always
-              </div>
-              <p class="text-[11.5px] text-black/45 leading-relaxed">
-                Good enough is never enough. We push for precision and quality
-                in every deliverable.
-              </p>
-            </div>
-          </div>
-
-          <div
-            class="flex items-start gap-4 p-5 hover:bg-black/[0.015] transition-colors duration-200"
-          >
-            <div
-              class="w-9 h-9 rounded-lg bg-black/[0.05] flex items-center justify-center flex-shrink-0 mt-0.5"
-            >
-              <img src="./images/user (1).png" class="w-4" alt="" />
-            </div>
-            <div>
-              <div class="text-[13px] font-semibold text-black mb-1">
-                Client-Centric
-              </div>
-              <p class="text-[11.5px] text-black/45 leading-relaxed">
-                Your goals are our goals. Every decision we make puts your
-                success at the center.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== FOOTER ===================== -->
-    <footer class="w-full bg-[#0a0a0a] font-[Inter]">
-      <!-- Top CTA Banner -->
-      <div class="border-b border-white/[0.07] px-5 md:px-12 py-10 md:py-12">
-        <div
-          class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7 max-w-7xl mx-auto"
-        >
-          <div>
-            <p
-              class="text-[10.5px] font-medium text-white/40 tracking-[2.5px] uppercase mb-2"
-            >
-              Deadline approaching?
-            </p>
-            <h2
-              class="font-[Playfair_Display] text-[24px] sm:text-[32px] md:text-[38px] font-semibold text-white leading-[1.2]"
-            >
-              Get expert help —
-              <em class="italic text-[#c4a062]">right now.</em>
-            </h2>
-          </div>
-          <div
-            class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full lg:w-auto"
-          >
-            <a
-              href="https://wa.me/your-number"
-              target="_blank"
-              class="inline-flex items-center justify-center gap-2 bg-white text-black rounded px-6 py-3 text-[13px] font-medium hover:bg-white/90 transition w-full sm:w-auto"
-            >
-              WhatsApp Us Now
-              <img src="./images/next.png" class="w-2.5" alt="" />
-            </a>
-            <a
-              href="mailto:18arvish@gmail.com"
-              class="inline-flex items-center justify-center gap-2 border border-white/20 text-white/70 rounded px-6 py-3 text-[13px] font-medium hover:border-white/50 hover:text-white transition w-full sm:w-auto"
-            >
-              Send an Email
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Footer Body -->
-      <div class="px-5 md:px-12 py-14 md:py-16 max-w-7xl mx-auto">
-        <div
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8"
-        >
-          <!-- Col 1: Brand -->
-          <div class="lg:col-span-4 flex flex-col gap-5">
-            <div class="flex items-center gap-3">
-              <div
-                class="rounded-full overflow-hidden"
-                style="width: 42px; height: 42px"
-              >
-                <img
-                  src="./images/logo.png"
-                  alt="Arvish Technologies"
-                  class="w-full h-full object-cover"
-                />
-              </div>
-              <span class="text-white font-semibold text-[15px] tracking-wide"
-                >Arvish Technologies</span
-              >
-            </div>
-
-            <p class="text-[13px] text-white/50 leading-[1.85] max-w-xs">
-              Trusted academic assistance for students across the globe. From
-              essays to dissertations, coding labs to research papers — we
-              deliver quality, always on time.
-            </p>
-
-            <!-- Trust badges -->
-            <div class="flex flex-wrap gap-2 mt-1">
-              <span
-                class="inline-flex items-center gap-1.5 text-[10.5px] text-white/60 border border-white/10 rounded-full px-3 py-1.5"
-              >
-                ✓ Plagiarism Free
-              </span>
-              <span
-                class="inline-flex items-center gap-1.5 text-[10.5px] text-white/60 border border-white/10 rounded-full px-3 py-1.5"
-              >
-                ✓ On-Time Delivery
-              </span>
-              <span
-                class="inline-flex items-center gap-1.5 text-[10.5px] text-white/60 border border-white/10 rounded-full px-3 py-1.5"
-              >
-                ✓ 100% Confidential
-              </span>
-              <span
-                class="inline-flex items-center gap-1.5 text-[10.5px] text-white/60 border border-white/10 rounded-full px-3 py-1.5"
-              >
-                ✓ 500+ Students Served
-              </span>
-            </div>
-
-            <!-- Social icons -->
-            <div class="flex items-center gap-2.5 mt-1">
-              <a
-                href="#"
-                aria-label="WhatsApp"
-                class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white hover:border-white/30 transition text-[14px]"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
-                  />
-                  <path
-                    d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.121 1.535 5.849L.057 23.547a.5.5 0 0 0 .609.61l5.76-1.507A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.667-.523-5.185-1.433l-.372-.22-3.862 1.01 1.029-3.755-.242-.386A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
-                  />
-                </svg>
-              </a>
-              <a
-                href="#"
-                aria-label="Instagram"
-                class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white hover:border-white/30 transition text-[14px]"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="15"
-                  height="15"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
-                  />
-                </svg>
-              </a>
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white hover:border-white/30 transition text-[14px]"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="15"
-                  height="15"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                  />
-                </svg>
-              </a>
-              <a
-                href="#"
-                aria-label="Twitter/X"
-                class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white hover:border-white/30 transition text-[14px]"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Col 2: Services -->
-          <div class="lg:col-span-2 flex flex-col gap-5">
-            <h4
-              class="text-[11px] font-semibold text-white/30 tracking-[2px] uppercase"
-            >
-              Services
-            </h4>
-            <ul class="flex flex-col gap-3">
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Assignment Help</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Dissertation & Thesis</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Coding Assignments</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Research & Data Analysis</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Proofreading & Editing</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Essay Writing</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Report Writing</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Case Study Help</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <!-- Col 3: Subjects -->
-          <div class="lg:col-span-2 flex flex-col gap-5">
-            <h4
-              class="text-[11px] font-semibold text-white/30 tracking-[2px] uppercase"
-            >
-              Subjects
-            </h4>
-            <ul class="flex flex-col gap-3">
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Computer Science</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Business & Management</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Engineering</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Mathematics & Statistics</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Law & Legal Studies</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Nursing & Healthcare</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Economics & Finance</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                  >Psychology</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <!-- Col 4: Company + Contact -->
-          <div class="lg:col-span-4 flex flex-col gap-8">
-            <!-- Company links -->
-            <div class="flex flex-col gap-5">
-              <h4
-                class="text-[11px] font-semibold text-white/30 tracking-[2px] uppercase"
-              >
-                Company
-              </h4>
-              <ul class="grid grid-cols-2 gap-x-4 gap-y-3">
-                <li>
-                  <a
-                    href="#"
-                    class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                    >About Us</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                    >How It Works</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                    >Our Experts</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                    >Reviews</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                    >Blog</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                    >FAQs</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                    >Privacy Policy</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    class="footer-link text-[13px] text-white/55 hover:text-white transition"
-                    >Terms of Service</a
-                  >
-                </li>
-              </ul>
-            </div>
-
-            <!-- Contact chips -->
-            <!-- <div class="flex flex-col gap-3">
-              <h4
-                class="text-[11px] font-semibold text-white/30 tracking-[2px] uppercase"
-              >
-                Get in Touch
-              </h4>
-              <a
-                href="https://wa.me/your-number"
-                target="_blank"
-                class="flex items-center gap-3.5 border border-white/10 rounded-xl px-4 py-3.5 hover:border-white/25 transition group"
-              >
-                <span
-                  class="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center text-white/60 text-[14px] shrink-0 group-hover:bg-white/15 transition"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
-                    />
-                    <path
-                      d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.121 1.535 5.849L.057 23.547a.5.5 0 0 0 .609.61l5.76-1.507A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.667-.523-5.185-1.433l-.372-.22-3.862 1.01 1.029-3.755-.242-.386A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
-                    />
-                  </svg>
-                </span>
-                <div>
-                  <p class="text-[10.5px] text-white/30 mb-0.5">WhatsApp</p>
-                  <p class="text-[13px] text-white/70 font-medium">
-                    +91 97139 05806
-                  </p>
-                </div>
-              </a>
-              <a
-                href="mailto:your@email.com"
-                class="flex items-center gap-3.5 border border-white/10 rounded-xl px-4 py-3.5 hover:border-white/25 transition group"
-              >
-                <span
-                  class="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center text-white/60 text-[14px] shrink-0 group-hover:bg-white/15 transition"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="15"
-                    height="15"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
-                    />
-                  </svg>
-                </span>
-                <div>
-                  <p class="text-[10.5px] text-white/30 mb-0.5">Email</p>
-                  <p class="text-[13px] text-white/70 font-medium">
-                    18arvish@gmail.com
-                  </p>
-                </div>
-              </a>
-              <div
-                class="flex items-center gap-3.5 border border-white/10 rounded-xl px-4 py-3.5"
-              >
-                <span
-                  class="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center text-white/60 text-[14px] shrink-0"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="15"
-                    height="15"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
-                    />
-                  </svg>
-                </span>
-                <div>
-                  <p class="text-[10.5px] text-white/30 mb-0.5">
-                    Response Time
-                  </p>
-                  <p class="text-[13px] text-white/70 font-medium">
-                    Within 30 minutes · 24/7
-                  </p>
-                </div>
-              </div>
-            </div> -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Subjects tag cloud -->
-      <div class="border-t border-white/[0.07] px-5 md:px-12 py-6">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-2">
-          <span
-            class="text-[10px] text-white/25 mr-2 tracking-wide uppercase shrink-0"
-            >We help with</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Essays</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Dissertations</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Coding</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Research Papers</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Case Studies</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Lab Reports</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Math Assignments</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Proofreading</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Presentations</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Literature Review</span
-          >
-          <span
-            class="text-[11px] text-white/45 border border-white/10 rounded-full px-3 py-1.5"
-            >Referencing</span
-          >
-        </div>
-      </div>
-
-      <!-- Bottom bar -->
-      <div class="border-t border-white/[0.07] px-5 md:px-12 py-5">
-        <div
-          class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3"
-        >
-          <p class="text-[12px] text-white/25 text-center sm:text-left">
-            © 2025 <span class="text-white/40">Arman Ali</span>. All rights
-            reserved.
-          </p>
-          <div class="lg:flex items-center gap-5 hidden">
-            <a
-              href="#"
-              class="text-[11.5px] text-white/25 hover:text-white/55 transition"
-              >Privacy Policy</a
-            >
-            <span class="w-px h-3 bg-white/15"></span>
-            <a
-              href="#"
-              class="text-[11.5px] text-white/25 hover:text-white/55 transition"
-              >Terms of Service</a
-            >
-            <span class="w-px h-3 bg-white/15"></span>
-            <a
-              href="#"
-              class="text-[11.5px] text-white/25 hover:text-white/55 transition"
-              >Refund Policy</a
-            >
-          </div>
-        </div>
-      </div>
+    <!-- FOOTER -->
+    <footer>
+      <h2 style="background: #000; border-color: #ff0; color: #ff0">
+        Deadline approaching? Message us now, then sleep peacefully.
+      </h2>
+      <p>
+        <a href="https://wa.me/919713905806" target="_blank">WhatsApp Us Now</a>
+        | <a href="mailto:18arvish@gmail.com">Send an Email</a>
+      </p>
+      <p>
+        <img
+          class="logo"
+          src="./images/logo.png"
+          alt="Arvish Technologies"
+          style="width: 50px"
+        /><br />Arvish Technologies: trusted academic assistance for students
+        across the globe.
+      </p>
+      <p>
+        &#10003; Plagiarism Free &#10003; On-Time Delivery &#10003; 100%
+        Confidential &#10003; 500+ Students Served
+      </p>
+      <p>
+        Services: Assignment Help | Dissertation &amp; Thesis | Coding
+        Assignments | Research &amp; Data Analysis | Proofreading &amp; Editing
+      </p>
+      <p>
+        Subjects: Computer Science | Business &amp; Management | Engineering |
+        Maths &amp; Statistics | Economics &amp; Finance
+      </p>
+      <p>
+        &copy; 2025 Arvish Technologies. All rights reserved. (And a little bit
+        of chai too.)
+      </p>
     </footer>
-
-    <script src="./js/script.js"></script>
   </body>
 </html>
